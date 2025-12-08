@@ -37,10 +37,16 @@ pub enum Token {
 
     // Identifiers
     Identifier(String),     // z.B. variable_name
+    ReservedWord(String),
     Function(String),       // z.B. my_function
     Constant(String),       // z.B. MY_CONSTANT
 
     // Assign
     Assign,
     Eof,
+
 }
+
+pub const RESERVED_KEYWORDS: &[&str] = &[
+    "if", "else", "while", "fn", "let", "return", "true", "false"
+];
