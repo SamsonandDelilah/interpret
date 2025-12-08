@@ -31,6 +31,13 @@ pub enum Token {
     LBrace,
     RBrace,
 
+    Greater,
+    Less,
+    GreaterEq,
+    LessEq,
+    Equal,
+    NotEqual,
+    
     // Separators
     Comma,      // ,     
     Semicolon,  // ;

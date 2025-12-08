@@ -52,4 +52,8 @@ pub enum BinaryOp {
     Divide,
     Power,
     Pow,
+    Greater,     // >
+    Less,        // <
+    Equal,       // ==
+    NotEqual,    // !=
 }

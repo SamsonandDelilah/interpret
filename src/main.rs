@@ -1,4 +1,6 @@
-use interpret::{Interpreter, Parser}; // Benutze die Funktionalität aus deiner Lib
+//      --- src/main.rs ---
+
+use interpret::{Interpreter, Parser};
 use std::io::{self, Write};
 
 fn main() {
@@ -22,10 +24,10 @@ fn main() {
             break;
         }
 
-        // Der restliche Code bleibt gleich
+        // ✅ PROGRAM anstatt einzelner Expr
         let mut parser = Parser::new(input);
-        let ast = parser.parse();
-        let result = interpreter.eval(ast);
+        let program = parser.parse_program();  // Vec<Stmt>
+        let result = interpreter.eval_program(&program);  // f64
         println!("{}", result);
     }
 }
