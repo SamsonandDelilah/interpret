@@ -126,7 +126,6 @@ impl<'a> Parser<'a> {
             match token {
                 Token::Number(n) => Expr::Number(n),
                 Token::Identifier(name) => Expr::Variable(name),
-                Token::ReservedWord(name) => Expr::Variable(name),
                 Token::LParen => {
                     let expr = self.parse_expression();
                     if let Some(Token::RParen) = self.lexer.next() {

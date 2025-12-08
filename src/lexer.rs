@@ -1,3 +1,5 @@
+//      ---lexer.rs ---
+
 use crate::token::Token;
 use std::iter::Peekable;
 use std::str::Chars;
@@ -21,7 +23,7 @@ impl<'a> Lexer<'a>
     fn peek_char(&mut self) -> Option<&char> {
         self.input.peek()
     }
-
+    
     pub fn next_token(&mut self) -> Token {
         while let Some(&c) = self.peek_char() {
             if c.is_whitespace() {
@@ -105,7 +107,8 @@ impl<'a> Lexer<'a>
                     Token::Assign
                 }
                 c if c.is_digit(10) || c == '.'  => self.read_number(),
-                c if c.is_alphabetic() => self.read_identifier(),
+                c if c.is_alphabetic() => self.read_identifier(), 
+
                 _ => panic!("Invalid character: {}", c),
             };  // end match
         }   // end while
@@ -172,6 +175,14 @@ impl<'a> Lexer<'a>
             } else {
                 break;
             }
+        }
+        // DEBUG PRINT
+        println!("DEBUG: read_identifier got '{}'", ident);
+        
+        // RESERVED WORDS
+        if crate::token::RESERVED_KEYWORDS.contains(&ident.as_str()) {
+            println!("DEBUG: '{}' is RESERVED WORD!", ident);
+            return Token::ReservedWord(ident);
         }
 
         // 3.2: Klassifizierung
