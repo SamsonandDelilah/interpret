@@ -1,3 +1,5 @@
+//          --- src/ast.rs ---
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum Expr {
     Number(f64),
@@ -14,6 +16,21 @@ pub enum Expr {
     Assign {
         name: String,
         expr: Box<Expr>,
+    },
+}
+
+// Statements für if/let/while
+#[derive(Debug, Clone, PartialEq)]
+pub enum Stmt {
+    Expr(Expr),                    // 1 + 2
+    If {
+        condition: Expr,
+        then_block: Vec<Stmt>,
+        else_block: Option<Vec<Stmt>>,
+    },
+    Let {
+        name: String,
+        value: Expr,
     },
 }
 
