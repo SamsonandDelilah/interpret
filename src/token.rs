@@ -33,11 +33,11 @@ pub enum Token {
 
     Greater,
     Less,
-    GreaterEq,
-    LessEq,
+    //GreaterEq,
+    //LessEq,
     Equal,
     NotEqual,
-    
+
     // Separators
     Comma,      // ,     
     Semicolon,  // ;
